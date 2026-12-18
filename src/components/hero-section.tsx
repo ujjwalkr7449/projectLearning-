@@ -1,95 +1,74 @@
 
 import { cn } from "@/lib/utils"
+import { useNavigate } from "react-router-dom"
 import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-} from "@/components/ui/card"
 
 export function HeroSection({
   className,
   ...props
 }: React.ComponentProps<"section">) {
+  const navigate = useNavigate()
+
   return (
     <section
       className={cn(
-        "flex min-h-screen items-center justify-center bg-muted/40 px-6 py-16",
+        "min-h-screen bg-background",
         className
       )}
       {...props}
     >
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 md:grid-cols-2">
+      {/* Navbar */}
+      <nav className="flex items-center justify-between border-b px-6 py-4 md:px-12">
+        <h2 className="text-2xl font-bold">MyWebsite</h2>
 
-        {/* Hero Content */}
-        <div className="flex flex-col items-start gap-6">
-          <span className="rounded-full border bg-background px-4 py-2 text-sm font-medium">
-            ✨ Introducing Our Platform
-          </span>
+        <div className="flex gap-3">
+          <Button
+            variant="outline"
+            onClick={() => navigate("/login")}
+          >
+            Login
+          </Button>
 
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-            Build Your Future
-            <span className="block text-primary">
-              With Confidence.
-            </span>
-          </h1>
-
-          <p className="max-w-lg text-lg leading-8 text-muted-foreground">
-            Everything you need to bring your ideas to life.
-            Discover powerful tools, improve productivity,
-            and build something extraordinary.
-          </p>
-
-          <div className="flex flex-wrap gap-4">
-            <Button size="lg">
-              Get Started
-            </Button>
-
-            <Button size="lg" variant="outline">
-              Learn More
-            </Button>
-          </div>
-
-          <div className="mt-4 flex items-center gap-8">
-            <div>
-              <h3 className="text-2xl font-bold">10K+</h3>
-              <p className="text-sm text-muted-foreground">
-                Active Users
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-2xl font-bold">99%</h3>
-              <p className="text-sm text-muted-foreground">
-                Satisfaction
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-2xl font-bold">24/7</h3>
-              <p className="text-sm text-muted-foreground">
-                Support
-              </p>
-            </div>
-          </div>
+          <Button onClick={() => navigate("/signup")}>
+            Sign Up
+          </Button>
         </div>
+      </nav>
 
-        {/* Hero Visual */}
-        <Card className="overflow-hidden border shadow-xl">
-          <CardContent className="p-3">
-            <div className="flex aspect-square items-center justify-center rounded-lg bg-gradient-to-br from-primary/20 via-primary/5 to-muted">
-              <div className="space-y-4 text-center">
-                <div className="text-8xl">🚀</div>
-                <h2 className="text-2xl font-bold">
-                  Start Building
-                </h2>
-                <p className="text-muted-foreground">
-                  Turn your ideas into reality.
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+      {/* Hero Content */}
+      <div className="flex min-h-[80vh] flex-col items-center justify-center px-6 text-center">
+        <span className="mb-6 rounded-full border px-4 py-2 text-sm">
+          ✨ Welcome to our platform
+        </span>
 
+        <h1 className="max-w-3xl text-5xl font-bold tracking-tight md:text-7xl">
+          Build Your Future
+          <span className="block text-primary">
+            With Confidence.
+          </span>
+        </h1>
+
+        <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+          Discover powerful tools, improve productivity,
+          and turn your ideas into reality.
+        </p>
+
+        <div className="mt-8 flex gap-4">
+          <Button
+            size="lg"
+            onClick={() => navigate("/login")}
+          >
+            Login
+          </Button>
+
+          <Button
+            size="lg"
+            variant="outline"
+            onClick={() => navigate("/signup")}
+          >
+            Sign Up
+          </Button>
+        </div>
       </div>
     </section>
   )
