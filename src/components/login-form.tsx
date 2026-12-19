@@ -39,7 +39,7 @@ export function LoginForm() {
     <Card className="w-full max-w-md">
       <CardHeader>
         <CardTitle>Welcome back</CardTitle>
-        <CardDescription>Sign in to continue learning.</CardDescription>
+        <CardDescription>Sign in .</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit}>
